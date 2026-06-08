@@ -1,0 +1,108 @@
+@host = http://localhost:5087
+@token = paste-access-token-here
+@patientId = paste-patient-id-here
+@cusFormId = paste-cus-form-id-here
+
+GET {{host}}/health
+
+###
+
+GET {{host}}/api/auth/bootstrap-status
+
+###
+
+POST {{host}}/api/auth/bootstrap
+Content-Type: application/json
+
+{
+  "email": "medico@example.com",
+  "password": "Cambiar12345",
+  "firstName": "Ana",
+  "lastName": "Medica",
+  "dni": "30111222",
+  "licenseNumber": "MP-12345",
+  "licenseProvince": "Cordoba",
+  "specialty": "Clinica medica",
+  "phone": "+5493511234567"
+}
+
+###
+
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "medico@example.com",
+  "password": "Cambiar12345"
+}
+
+###
+
+POST {{host}}/api/patients
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "dni": "40123456",
+  "firstName": "Juan",
+  "lastName": "Perez",
+  "birthDate": "2014-08-20",
+  "sex": "M",
+  "birthPlace": "Cordoba",
+  "address": "Av. Siempre Viva 123",
+  "city": "Cordoba",
+  "province": "Cordoba",
+  "phone": "+5493511234567",
+  "email": "familia@example.com",
+  "guardian": null
+}
+
+###
+
+POST {{host}}/api/cus-forms
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "patientId": "{{patientId}}",
+  "templateId": null,
+  "issueDate": "2026-05-11",
+  "validUntil": null,
+  "clinicalData": {
+    "weightKg": 42.5,
+    "heightCm": 150,
+    "bmi": 18.9,
+    "vaccinationComplete": true,
+    "physicalExam": "Sin particularidades",
+    "cardiovascular": "Normal",
+    "respiratory": "Normal"
+  },
+  "observations": "Apto para actividad fisica escolar",
+  "aptitudeStatus": "Apt"
+}
+
+###
+
+POST {{host}}/api/cus-forms/{{cusFormId}}/complete
+Authorization: Bearer {{token}}
+
+###
+
+POST {{host}}/api/cus-forms/{{cusFormId}}/generate-pdf
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/cus-forms/{{cusFormId}}/pdf
+Authorization: Bearer {{token}}
+
+###
+
+POST {{host}}/api/cus-forms/{{cusFormId}}/share-whatsapp
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "phone": "+5493511234567",
+  "message": "Ficha CUS disponible."
+}
